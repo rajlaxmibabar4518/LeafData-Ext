@@ -22,6 +22,7 @@ from services.audit_service import save_audit_log
 from services.performance_service import save_performance_metrics
 
 
+
 # -------------------------------------------------
 # Convert Decimal values to normal Python float
 # -------------------------------------------------
@@ -75,7 +76,7 @@ def remove_sensitive_fields(data, excluded_fields):
 # -------------------------------------------------
 def load_config():
 
-    project_root = Path(__file__).resolve().parents[2]
+    project_root = Path(__file__).resolve().parents[1]
 
     config_path = (
         project_root

@@ -1,10 +1,10 @@
 {
-    "pipeline_name": "mysql_to_mysql_pipeline",
+    "pipeline_name": "mysql_to_mongodb_pipeline",
     "source": {
         "type": "mysql",
         "database": "leafdata_test",
-        "key_field": "appointment_id",
-        "table": "hospital_appointments_500"
+        "key_field": "restaurant_id",
+        "table": "restaurants"
     },
     "excluded_fields": [
         "password",
@@ -16,26 +16,25 @@
     "transformations": [],
     "validation": [],
     "condition": {
-        "field": "consultation_fee",
+        "field": "rating",
         "operator": ">=",
-        "value": 1500.0,
-        "true_path": "high_hospital_appointments_500",
-        "false_path": "other_hospital_appointments_500"
+        "value": 4.0,
+        "true_path": "high_rated",
+        "false_path": "other_rated"
     },
     "destinations": {
-        "high_hospital_appointments_500": "mysql",
-        "other_hospital_appointments_500": "sqlite"
+        "high_rated": "mongodb",
+        "other_rated": "csv"
     },
     "destination_configs": {
-        "high_hospital_appointments_500": {
-            "type": "mysql",
+        "high_rated": {
+            "type": "mongodb",
             "database": "leafdata",
-            "table": "high_fee_appointments"
+            "collection": "top_restaurants"
         },
-        "other_hospital_appointments_500": {
-            "type": "sqlite",
-            "database": "hospital_low_fee.db",
-            "table": "low_fee_appointments"
+        "other_rated": {
+            "type": "csv",
+            "path": "output/other_rated.csv"
         }
     },
     "error_csv": "output/errors.csv"
